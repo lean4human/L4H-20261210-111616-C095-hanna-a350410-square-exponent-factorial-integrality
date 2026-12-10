@@ -24,6 +24,30 @@
           "value": "定义方程中的阶乘权重使递推可以产生有理数分母。猜想断言，归一化解在每个次数上的系数都是整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The series starts in degree zero. The values at zero and one are fixed, the recursive equations start in degree two, and the sum includes both endpoints.",
+        "correspondence": {
+          "conclusion": "The target asks for one uniquely determined source series and an integer witness for each coefficient of every series satisfying the source predicate.",
+          "correspondence": "The target definitions match NAME, OFFSET and EXAMPLE. The universal integrality assertion translates COMMENTS and the existence and uniqueness clause is explicit in the frozen manuscript.",
+          "definitions": "A is a rational formal power series. Its nth coefficient is a(n). Each square-power summand uses m*m and the rational reciprocal of m!.",
+          "hypotheses": "Require a(0) = −1 and a(1) = 1, and impose the degree-n equation for each n ≥ 2 at the inclusive cutoff m = n.",
+          "reviewer": "site-review-J7dBVTs9Qw2tYCU7V38dGyZxd08U0P1_jqT3ot9tHpY",
+          "scope": "The target addresses A350410 at cutoff n and base A. A350411 and A350412 have distinct source predicates and independent conjectures.",
+          "source_statement": "A350410 COMMENTS conjectures that the sequence consists entirely of integers. NAME gives the coefficient equation and EXAMPLE supplies the normalization."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed proof references the first two conjuncts of HannaSquareExponentIntegrality.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Series and coefficients are rational, all degree and summation indices are natural, and each coefficient is compared with the rational cast of an integer.",
+        "evidence": {
+          "audit_sha256": "e8552ee4e9063885c8fa4ef0d0a8afc9c2db11f8783533ef58f0766f652e131d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d057a4537a6499efe85f0e728c4ed7acc1a5364261be77a81a05af08847c86bf"
+        },
+        "nonvacuity": "The proposition itself requires a normalized rational series to exist. The first conjunct of the fixed upstream claim supplies this witness and its uniqueness.",
+        "preparer": "site-publication-990bfdc2aad453605a7ef1f2361887022b8801a1",
+        "reviewer": "site-review-J7dBVTs9Qw2tYCU7V38dGyZxd08U0P1_jqT3ot9tHpY",
+        "source_sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5",
+        "target_digest": "fac2f7c3e89e53b2f72b8cbecbbdd9870e831e80148ee0c50f34bb51392788a4"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "990bfdc2aad453605a7ef1f2361887022b8801a1",
         "sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fac2f7c3e89e53b2f72b8cbecbbdd9870e831e80148ee0c50f34bb51392788a4"
     }
   }
