@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111616-C095-hanna-a350410-square-exponent-factorial-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Hanna conjectures that \\(a(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\), where \\(a(n)=[x^n]A(x)\\) for the normalized series defined below. The formal target records that this series exists uniquely and that all its coefficients are integers.",
+          "title": "Hanna’s square-exponent factorial integrality conjecture (OEIS A350410)",
+          "value": "The factorial weights permit rational denominators in the defining recurrence. The conjecture says that the normalized solution nevertheless has integer coefficients in every degree."
+        },
+        "zh": {
+          "statement": "Hanna 猜想，对每个 \\(n\\ge 0\\)，都有 \\(a(n)\\in\\mathbb{Z}\\)，其中 \\(a(n)=[x^n]A(x)\\)，\\(A(x)\\) 是下文定义的归一化级数。形式化目标明确断言该级数存在且唯一，并且所有系数都是整数。",
+          "title": "Hanna 的平方指数阶乘级数整数系数猜想（OEIS A350410）",
+          "value": "定义方程中的阶乘权重使递推可以产生有理数分母。猜想断言，归一化解在每个次数上的系数都是整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A350410, revision 5, COMMENTS (%C), “This sequence is conjectured to consist entirely of integers.” NAME (%N) gives the equation, OFFSET (%O) starts at zero, and the opening EXAMPLE (%e) gives A(x) = −1 + x + ⋯.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the integrality conjecture in OEIS A350410. The first two conjuncts of the pinned TrureTuring theorem HannaSquareExponentIntegrality.result establish existence and uniqueness of its normalized rational series and integrality at every degree.",
+        "revision": "990bfdc2aad453605a7ef1f2361887022b8801a1",
+        "sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5"
+      },
+      "state": "preparing",
+      "target_digest": "fac2f7c3e89e53b2f72b8cbecbbdd9870e831e80148ee0c50f34bb51392788a4"
+    }
+  }
 }
