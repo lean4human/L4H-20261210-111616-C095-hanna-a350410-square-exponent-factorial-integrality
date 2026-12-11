@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the ring of rational formal power series \\(\\mathbb{Q}[[x]]\\). Write \\(A(x)=\\sum_{n\\ge 0}a(n)x^n\\).",
+      "id": "ambient-series",
+      "lean_fragment": "def hannaA350410IsSource (A : PowerSeries ℚ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization is \\(a(0)=-1\\) and \\(a(1)=1\\).",
+      "id": "normalization",
+      "lean_fragment": "PowerSeries.constantCoeff A = (-1 : ℚ) ∧ PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n[x^n]\\left(\\sum_{m=0}^{n}\\frac{A(x)^{m^2}}{m!}\\right)=0.\n\\]\nHere \\([x^n]\\) extracts the coefficient of \\(x^n\\), and the finite sum includes the term \\(m=n\\).",
+      "id": "inclusive-square-power-sum",
+      "lean_fragment": "noncomputable def hannaA350410SquarePowerSum (M : ℕ) (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  ∑ m ∈ Finset.range (M + 1), (1 / (Nat.factorial m : ℚ)) • A ^ (m * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer \\(n\\ge 2\\), require\n\\[\n[x^n]\\left(\\sum_{m=0}^{n}\\frac{A(x)^{m^2}}{m!}\\right)=0.\n\\]",
+      "id": "vanishing-in-each-degree",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n (hannaA350410SquarePowerSum n A) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target records that this series exists uniquely and that all its coefficients are integers.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "(∃ A : PowerSeries ℚ,\n    hannaA350410IsSource A ∧ ∀ A' : PowerSeries ℚ, hannaA350410IsSource A' → A' = A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectures that \\(a(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\), where \\(a(n)=[x^n]A(x)\\) for the normalized series defined below.",
+      "id": "integer-coefficients",
+      "lean_fragment": "(∀ A : PowerSeries ℚ, hannaA350410IsSource A →\n    ∀ n : ℕ, ∃ z : ℤ, PowerSeries.coeff n A = (z : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-990bfdc2aad453605a7ef1f2361887022b8801a1",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the rational series and its inclusive cutoff, records that the specified series exists uniquely, and asserts that every coefficient is the image of an integer.",
+      "credit": "Paul D. Hanna posed the integrality conjecture in OEIS A350410. The pinned TrureTuring declaration supplies the later proof of the normalized series’ existence, uniqueness and integrality.",
+      "motivation": "The square powers carry factorial denominators in the rational recurrence. Hanna’s conjecture asks whether the normalized series has an integer coefficient in every degree.",
+      "statement": "Hanna conjectures that \\(a(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\), where \\(a(n)=[x^n]A(x)\\) for the normalized series defined below. The formal target records that this series exists uniquely and that all its coefficients are integers.",
+      "title": "Hanna’s square-exponent factorial integrality conjecture (OEIS A350410)"
+    },
+    "zh": {
+      "contribution": "形式化规定有理级数的初值与含上端点的有限和，断言该级数存在且唯一，并要求每个系数都是某个整数在有理数中的像。",
+      "credit": "Paul D. Hanna 在 OEIS A350410 条目提出整数系数猜想。固定的 TrureTuring 声明随后证明归一化级数的存在、唯一与所有系数的整性。",
+      "motivation": "平方指数的幂在定义方程中带有阶乘分母。Hanna 的猜想询问归一化的有理形式幂级数是否在每个次数上都有整数系数。",
+      "statement": "Hanna 猜想，对每个 \\(n\\ge 0\\)，都有 \\(a(n)\\in\\mathbb{Z}\\)，其中 \\(a(n)=[x^n]A(x)\\)，\\(A(x)\\) 是下文定义的归一化级数。形式化目标明确断言该级数存在且唯一，并且所有系数都是整数。",
+      "title": "Hanna 的平方指数阶乘级数整数系数猜想（OEIS A350410）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111616-C095-hanna-a350410-square-exponent-factorial-integrality",
+  "review_scope": {
+    "boundary_cases": "The series starts in degree zero. The values at zero and one are fixed, the recursive equations start in degree two, and the sum includes both endpoints.",
+    "correspondence": {
+      "conclusion": "The target asks for one uniquely determined source series and an integer witness for each coefficient of every series satisfying the source predicate.",
+      "correspondence": "The target definitions match NAME, OFFSET and EXAMPLE. The universal integrality assertion translates COMMENTS and the existence and uniqueness clause is explicit in the frozen manuscript.",
+      "definitions": "A is a rational formal power series. Its nth coefficient is a(n). Each square-power summand uses m*m and the rational reciprocal of m!.",
+      "hypotheses": "Require a(0) = −1 and a(1) = 1, and impose the degree-n equation for each n ≥ 2 at the inclusive cutoff m = n.",
+      "reviewer": "site-review-J7dBVTs9Qw2tYCU7V38dGyZxd08U0P1_jqT3ot9tHpY",
+      "scope": "The target addresses A350410 at cutoff n and base A. A350411 and A350412 have distinct source predicates and independent conjectures.",
+      "source_statement": "A350410 COMMENTS conjectures that the sequence consists entirely of integers. NAME gives the coefficient equation and EXAMPLE supplies the normalization."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed proof references the first two conjuncts of HannaSquareExponentIntegrality.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "Series and coefficients are rational, all degree and summation indices are natural, and each coefficient is compared with the rational cast of an integer.",
+    "nonvacuity": "The proposition itself requires a normalized rational series to exist. The first conjunct of the fixed upstream claim supplies this witness and its uniqueness.",
+    "preparer": "site-publication-990bfdc2aad453605a7ef1f2361887022b8801a1",
+    "reviewer": "site-review-J7dBVTs9Qw2tYCU7V38dGyZxd08U0P1_jqT3ot9tHpY",
+    "source_sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5",
+    "target_digest": "fac2f7c3e89e53b2f72b8cbecbbdd9870e831e80148ee0c50f34bb51392788a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A350410, revision 5, COMMENTS (%C), “This sequence is conjectured to consist entirely of integers.” NAME (%N) gives the equation, OFFSET (%O) starts at zero, and the opening EXAMPLE (%e) gives A(x) = −1 + x + ⋯.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the integrality conjecture in OEIS A350410. The first two conjuncts of the pinned TrureTuring theorem HannaSquareExponentIntegrality.result establish existence and uniqueness of its normalized rational series and integrality at every degree.",
+    "revision": "990bfdc2aad453605a7ef1f2361887022b8801a1",
+    "sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5"
+  },
+  "source_digest": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5",
+  "sources": {
+    "README.md": {
+      "sha256": "26ad08a516d86996b948452223f1cd690af66b66b16266aa7fd9420000a203c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The finite square-power sum with the cutoff included. -/\nnoncomputable def hannaA350410SquarePowerSum (M : ℕ) (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  ∑ m ∈ Finset.range (M + 1), (1 / (Nat.factorial m : ℚ)) • A ^ (m * m)\n\n/-- The normalized rational generating series from OEIS A350410. -/\ndef hannaA350410IsSource (A : PowerSeries ℚ) : Prop :=\n  (PowerSeries.constantCoeff A = (-1 : ℚ) ∧ PowerSeries.coeff 1 A = 1) ∧\n    ∀ n : ℕ, 2 ≤ n → PowerSeries.coeff n (hannaA350410SquarePowerSum n A) = 0\n\n/-- The defining series exists uniquely and all its coefficients are integers. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ,\n    hannaA350410IsSource A ∧ ∀ A' : PowerSeries ℚ, hannaA350410IsSource A' → A' = A) ∧\n  (∀ A : PowerSeries ℚ, hannaA350410IsSource A →\n    ∀ n : ℕ, ∃ z : ℤ, PowerSeries.coeff n A = (z : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "fac2f7c3e89e53b2f72b8cbecbbdd9870e831e80148ee0c50f34bb51392788a4"
+  },
+  "target_id": "proposition"
+}
